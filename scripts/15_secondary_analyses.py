@@ -77,8 +77,14 @@ def _load(name, fname):
 # ---------------------------------------------------------------------------
 # patient tables
 # ---------------------------------------------------------------------------
-def patient_tiles(tag):
-    """Per analysable patient: y, project, total qualifying tiles, thinnest slide."""
+def patient_tiles(tag, include_unstructured=False):
+    """Per analysable patient: y, project, total qualifying tiles, thinnest slide.
+
+    include_unstructured=True (biologic-inclusive secondary, §10 2026-09-29) also
+    returns the scoped-cohort patients that criterion 4 removes -- those with no
+    resolvable small molecule -- because 08_ --include-biologics scores them.
+    `samples` is unchanged either way (it lists small-molecule records only).
+    """
     ctx12 = _load("ctx12", "12_context_only_baseline.py")
     import cohort_labels as CL
     samples, meta = ctx12.build_samples(tag, BASE_DIR / "output" / "features")
@@ -97,6 +103,14 @@ def patient_tiles(tag):
         out[s["patient"]] = {"y": s["y"], "project": s["project"],
                              "tiles_found": found[s["patient"]],
                              "min_slide_tiles": min(capped[s["patient"]])}
+    if include_unstructured:
+        cohort = CL.load_cohort(CL.find_cohort_csv(BASE_DIR, tag=tag))
+        for bc, rec in cohort.items():
+            if bc in out or not capped.get(bc):
+                continue
+            out[bc] = {"y": 1 - int(rec["response_binary"]),   # NON-RESPONDER positive
+                       "project": rec.get("project") or "unknown",
+                       "tiles_found": found[bc], "min_slide_tiles": min(capped[bc])}
     return out, samples, meta
 
 
@@ -216,7 +230,8 @@ def cmd_preds(a):
     pats, y, sa, per_a = ensembled(prim, "with_smiles")
     _, _, sb, per_b = ensembled(prim, "without_smiles")
     tag = "arm_a" if "arm_a" in blob["source"] else blob["source"].split("tag=")[-1].rstrip(")")
-    info, samples, _ = patient_tiles(tag)
+    bio = "biologic_inclusive" in blob["source"]
+    info, samples, _ = patient_tiles(tag, include_unstructured=bio)
     assert set(info) == set(pats), "prediction patients differ from the analysable cohort"
     rng = np.random.default_rng(0)
     res = {"preds_file": Path(a.preds).name, "config_hash": blob.get("config_hash")}
@@ -296,6 +311,33 @@ def cmd_preds(a):
         st[f">={thr}"] = strip(r) if r else {"n": len(ps), "note": "one class only"}
     res["tile_staircase"] = st
 
+    # --- biologic-inclusive secondary only (§10 2026-09-19 / 2026-09-29) ------
+    # The named sensitivity analysis: ΔAUROC (with_smiles − without_smiles) in
+    # the bevacizumab- and trastuzumab-containing regimens, plus the patients
+    # with no small molecule (zero drug input). Agent matching mirrors the
+    # context flags of 08_ --include-biologics exactly. Each subgroup gets its
+    # own seed-0 bootstrap, so none depends on the order of the others.
+    if bio:
+        import cohort_labels as CL
+        cohort = CL.load_cohort(CL.find_cohort_csv(BASE_DIR, tag=tag))
+        dmap = json.loads((BASE_DIR / "drugs" / "drug_smiles_map.json").read_text())["map"]
+        is_bio = lambda d: (dmap.get(d.lower().strip()) or {}).get("kind") == "biologic"
+        subsets = {agent: [p for p in pats
+                           if any(is_bio(d) and agent in d for d in cohort[p]["drugs"])]
+                   for agent in ("bevacizumab", "trastuzumab")}
+        subsets["no_small_molecule"] = [p for p in pats if not mols[p]]
+        bsub = {}
+        for g, ps in subsets.items():
+            r = subset_delta(ps, y, sa, sb, per_a, per_b)
+            if r is None:
+                bsub[g] = {"n": len(ps), "n_nonresponder": int(sum(y[p] for p in ps)),
+                           "note": "one class only -- no AUROC"}
+                continue
+            bt = boot_delta(r["yy"], r["A"], r["B"], np.random.default_rng(0))
+            r = strip(r); r["delta_ci95"] = [float(v) for v in np.percentile(bt, [2.5, 97.5])]
+            bsub[g] = r
+        res["biologic_subgroups"] = bsub
+
     # --- print ------------------------------------------------------------------
     print(f"\nSECONDARY ANALYSES from {res['preds_file']}")
     print("\nWhole cohort (seed-ensembled scores, paired bootstrap 95% CI):")
@@ -324,6 +366,15 @@ def cmd_preds(a):
     for k, r in st.items():
         if "delta_ensembled" in r:
             print(f"  thinnest slide {k:>6}: n={r['n']:>4}  Δ {r['delta_ensembled']:+.4f}")
+    if bio:
+        print("\nBiologic subgroups (with_smiles − without_smiles; descriptive):")
+        for g, r in res["biologic_subgroups"].items():
+            if "delta_ensembled" in r:
+                print(f"  {g:<18} n={r['n']:>4} ({r['n_nonresponder']:>3} NR)  "
+                      f"Δ {r['delta_ensembled']:+.4f}  [{r['delta_ci95'][0]:+.4f}, "
+                      f"{r['delta_ci95'][1]:+.4f}]")
+            else:
+                print(f"  {g:<18} n={r['n']:>4} ({r['n_nonresponder']:>3} NR)  {r['note']}")
     out = BASE_DIR / "output" / "eval" / f"secondary_{blob.get('config_hash', 'x')}.json"
     out.write_text(json.dumps(res, indent=1, default=float))
     print(f"\nwritten {out}\n")
