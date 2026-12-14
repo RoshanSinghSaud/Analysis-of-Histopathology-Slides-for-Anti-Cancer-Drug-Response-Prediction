@@ -1,0 +1,289 @@
+{
+ "preds_file": "preds_84350a45cd3b.json",
+ "config_hash": "84350a45cd3b",
+ "whole_cohort": {
+  "with_smiles_vs_without_smiles": {
+   "n": 1031,
+   "n_nonresponder": 381,
+   "auroc_with": 0.823258631132647,
+   "auroc_without": 0.8218534221683828,
+   "delta_ensembled": 0.0014052089642641041,
+   "delong_var": 7.560190051237323e-06,
+   "delta_mean_of_seeds": 0.003535634968705814,
+   "delta_ci95": [
+    -0.004050373511003546,
+    0.006852816474863735
+   ],
+   "delong_p": 0.6093068484089498
+  },
+  "with_smiles_vs_shuffled_drug": {
+   "n": 1031,
+   "n_nonresponder": 381,
+   "auroc_with": 0.823258631132647,
+   "auroc_without": 0.823194023823945,
+   "delta_ensembled": 6.460730870172515e-05,
+   "delong_var": 5.355365281693259e-07,
+   "delta_mean_of_seeds": -3.7956793862314875e-05,
+   "delta_ci95": [
+    -0.0014174237835656383,
+    0.0015223097112859769
+   ],
+   "delong_p": 0.9296501316494363
+  },
+  "with_smiles_vs_onehot_drug": {
+   "n": 1031,
+   "n_nonresponder": 381,
+   "auroc_with": 0.823258631132647,
+   "auroc_without": 0.819878861296184,
+   "delta_ensembled": 0.0033797698364628204,
+   "delong_var": 8.941512887834628e-06,
+   "delta_mean_of_seeds": 0.00406056935190795,
+   "delta_ci95": [
+    -0.0027152230971127372,
+    0.009739854633555403
+   ],
+   "delong_p": 0.2583631056495771
+  },
+  "onehot_drug_vs_without_smiles": {
+   "n": 1031,
+   "n_nonresponder": 381,
+   "auroc_with": 0.819878861296184,
+   "auroc_without": 0.8218534221683828,
+   "delta_ensembled": -0.0019745608721987162,
+   "delong_var": 8.86792583132325e-06,
+   "delta_mean_of_seeds": -0.0005249343832021358,
+   "delta_ci95": [
+    -0.00788633151625276,
+    0.0038734100545123663
+   ],
+   "delong_p": 0.5072856043104299
+  }
+ },
+ "within_cancer_type": {
+  "per_project": {
+   "TCGA-BLCA": {
+    "n": 86,
+    "n_nonresponder": 39,
+    "auroc_with": 0.5504637206764866,
+    "auroc_without": 0.5619203491543917,
+    "delta_ensembled": -0.011456628477904962,
+    "delong_var": 0.0008578978792445988,
+    "delta_mean_of_seeds": -0.006655755591925838,
+    "in_pool": true
+   },
+   "TCGA-BRCA": {
+    "n": 199,
+    "n_nonresponder": 22,
+    "auroc_with": 0.5850025680534154,
+    "auroc_without": 0.5878274268104776,
+    "delta_ensembled": -0.0028248587570620654,
+    "delong_var": 0.0008840191083199782,
+    "delta_mean_of_seeds": -0.0024139702105803185,
+    "in_pool": true
+   },
+   "TCGA-CESC": {
+    "n": 81,
+    "n_nonresponder": 16,
+    "auroc_with": 0.6288461538461538,
+    "auroc_without": 0.6259615384615385,
+    "delta_ensembled": 0.0028846153846153744,
+    "delong_var": 0.0008962782760108456,
+    "delta_mean_of_seeds": 0.0030769230769231324,
+    "in_pool": true
+   },
+   "TCGA-COAD": {
+    "n": 79,
+    "n_nonresponder": 24,
+    "auroc_with": 0.6681818181818182,
+    "auroc_without": 0.6325757575757576,
+    "delta_ensembled": 0.03560606060606053,
+    "delong_var": 0.0004970858489743001,
+    "delta_mean_of_seeds": 0.03227272727272725,
+    "in_pool": true
+   },
+   "TCGA-LGG": {
+    "n": 129,
+    "n_nonresponder": 110,
+    "auroc_with": 0.7626794258373205,
+    "auroc_without": 0.7545454545454545,
+    "delta_ensembled": 0.008133971291865882,
+    "delong_var": 0.0005789042189643804,
+    "delta_mean_of_seeds": 0.008612440191387604,
+    "in_pool": true
+   },
+   "TCGA-LUAD": {
+    "n": 82,
+    "n_nonresponder": 29,
+    "auroc_with": 0.7260897852960313,
+    "auroc_without": 0.7169811320754716,
+    "delta_ensembled": 0.009108653220559426,
+    "delong_var": 0.0004269973381488142,
+    "delta_mean_of_seeds": 0.011450878334417668,
+    "in_pool": true
+   },
+   "TCGA-PAAD": {
+    "n": 74,
+    "n_nonresponder": 44,
+    "auroc_with": 0.6568181818181819,
+    "auroc_without": 0.6598484848484849,
+    "delta_ensembled": -0.0030303030303028278,
+    "delong_var": 0.00040225466740010773,
+    "delta_mean_of_seeds": 0.0025757575757575867,
+    "in_pool": true
+   },
+   "TCGA-SKCM": {
+    "n": 86,
+    "n_nonresponder": 51,
+    "auroc_with": 0.7708683473389355,
+    "auroc_without": 0.7529411764705882,
+    "delta_ensembled": 0.017927170868347275,
+    "delong_var": 0.0003187722147682615,
+    "delta_mean_of_seeds": 0.020504201680672286,
+    "in_pool": true
+   },
+   "TCGA-STAD": {
+    "n": 122,
+    "n_nonresponder": 43,
+    "auroc_with": 0.6888430968501619,
+    "auroc_without": 0.6776567559611422,
+    "delta_ensembled": 0.011186340889019708,
+    "delong_var": 0.00015140684785557457,
+    "delta_mean_of_seeds": 0.008536944362672938,
+    "in_pool": true
+   },
+   "TCGA-TGCT": {
+    "n": 93,
+    "n_nonresponder": 3,
+    "auroc_with": 0.5481481481481482,
+    "auroc_without": 0.611111111111111,
+    "delta_ensembled": -0.06296296296296289,
+    "delong_var": 0.004486675606109637,
+    "delta_mean_of_seeds": -0.04074074074074073,
+    "in_pool": false
+   }
+  },
+  "pooled_delta": 0.009956477863035003,
+  "pooled_se": 0.006785102487173033,
+  "pooled_ci95": [
+   -0.003342323011824142,
+   0.023255278737894146
+  ],
+  "pooled_p": 0.1422665342926944,
+  "rule": "pool projects with >= 5 patients per class"
+ },
+ "single_vs_multi": {
+  "single": {
+   "n": 353,
+   "n_nonresponder": 172,
+   "auroc_with": 0.8120583322626237,
+   "auroc_without": 0.8093922651933702,
+   "delta_ensembled": 0.0026660670692534305,
+   "delong_var": 2.5608933298351243e-05,
+   "delta_mean_of_seeds": 0.0036040087369908712,
+   "delta_ci95": [
+    -0.007583033534626871,
+    0.012495181806501332
+   ]
+  },
+  "multi": {
+   "n": 626,
+   "n_nonresponder": 180,
+   "auroc_with": 0.813315894369706,
+   "auroc_without": 0.8137394120577979,
+   "delta_ensembled": -0.0004235176880915681,
+   "delong_var": 1.6142099914404518e-05,
+   "delta_mean_of_seeds": 0.003226208271051245,
+   "delta_ci95": [
+    -0.008222159940209145,
+    0.007375124564026001
+   ]
+  },
+  "single_minus_multi": {
+   "delta": 0.0030895847573449986,
+   "ci95": [
+    -0.009999612848029448,
+    0.015646137513307023
+   ],
+   "prediction_committed": "larger in single (\u00a710 2026-09-29)"
+  }
+ },
+ "tile_staircase": {
+  ">=0": {
+   "n": 1031,
+   "n_nonresponder": 381,
+   "auroc_with": 0.823258631132647,
+   "auroc_without": 0.8218534221683828,
+   "delta_ensembled": 0.0014052089642641041,
+   "delong_var": 7.560190051237323e-06,
+   "delta_mean_of_seeds": 0.003535634968705814
+  },
+  ">=500": {
+   "n": 1021,
+   "n_nonresponder": 376,
+   "auroc_with": 0.8246165264720435,
+   "auroc_without": 0.8239073066138874,
+   "delta_ensembled": 0.0007092198581560849,
+   "delong_var": 7.473017682882883e-06,
+   "delta_mean_of_seeds": 0.0031593270658089702
+  },
+  ">=1000": {
+   "n": 1018,
+   "n_nonresponder": 374,
+   "auroc_with": 0.8246587172418375,
+   "auroc_without": 0.8240110273358354,
+   "delta_ensembled": 0.000647689906001947,
+   "delong_var": 7.545994217894559e-06,
+   "delta_mean_of_seeds": 0.0030524462749526027
+  },
+  ">=2000": {
+   "n": 999,
+   "n_nonresponder": 365,
+   "auroc_with": 0.8215721014649323,
+   "auroc_without": 0.8205090531956267,
+   "delta_ensembled": 0.0010630482693056997,
+   "delong_var": 7.9104754233427e-06,
+   "delta_mean_of_seeds": 0.0033818763234087614
+  }
+ },
+ "biologic_subgroups": {
+  "bevacizumab": {
+   "n": 52,
+   "n_nonresponder": 38,
+   "auroc_with": 0.7894736842105263,
+   "auroc_without": 0.7838345864661654,
+   "delta_ensembled": 0.005639097744360888,
+   "delong_var": 0.00030324412002291027,
+   "delta_mean_of_seeds": 0.0033834586466165327,
+   "delta_ci95": [
+    -0.02819548872180455,
+    0.043280075187969703
+   ]
+  },
+  "trastuzumab": {
+   "n": 17,
+   "n_nonresponder": 1,
+   "auroc_with": 1.0,
+   "auroc_without": 1.0,
+   "delta_ensembled": 0.0,
+   "delong_var": NaN,
+   "delta_mean_of_seeds": 0.0125,
+   "delta_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "no_small_molecule": {
+   "n": 52,
+   "n_nonresponder": 29,
+   "auroc_with": 0.7271364317841079,
+   "auroc_without": 0.7136431784107946,
+   "delta_ensembled": 0.013493253373313308,
+   "delong_var": 0.0008043010173878779,
+   "delta_mean_of_seeds": 0.018590704647676138,
+   "delta_ci95": [
+    -0.04497751124437788,
+    0.07196401799100449
+   ]
+  }
+ }
+}
